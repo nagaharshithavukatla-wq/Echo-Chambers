@@ -1,130 +1,107 @@
-# 🛒 DukaanSaathi – Smart Kirana Business Assistant
+# 🛍️ DukaanSaathi
+### Your Smart Digital Business Assistant for Local Kirana Stores
 
-**Tagline: We don't just help shopkeepers record their sales. We help them prepare for their next sale.**
+<p align="center">
 
-🌐 **Live Website:** https://nagaharshithavukatla-wq.github.io/Echo-Chambers/
+**Simplifying Shop Management. Empowering Local Businesses.**
 
-📂 **GitHub Repository:** https://github.com/nagaharshithavukatla-wq/Echo-Chambers
+A smart, user-friendly web application designed to help local kirana store owners manage products, billing, inventory, sales, and business performance in one place.
+
+</p>
 
 ---
 
-## 1. Project Overview
+## 🌟 About the Project
 
-DukaanSaathi is a smart and simple business management assistant designed for small Indian kirana shop owners.
+Small kirana stores play an important role in our everyday lives. However, many shop owners still manage their daily business activities manually, making it difficult to track inventory, maintain sales records, calculate profits, and identify products that need restocking.
 
-Many local shopkeepers still manage their daily business operations manually using notebooks, calculators, and memory. This makes it difficult to track inventory, calculate profits, monitor sales, and predict stock requirements.
+**DukaanSaathi** aims to solve these challenges through a simple digital platform that brings essential store management features together.
 
-DukaanSaathi brings these essential business activities into one easy-to-use digital platform.
+Our goal is to make technology accessible to local shop owners and help them manage their businesses more efficiently.
 
-It helps shopkeepers manage products, record sales, monitor inventory, understand profitability, and make better business decisions.
+---
 
-## 2. Problem Statement
+## ✨ Key Features
 
-Small kirana shop owners face several challenges:
+### 📊 1. Smart Dashboard
+- View total revenue, products, and gross profit.
+- Monitor category-wise performance.
+- Check recent sales and low-stock alerts.
+- Get a quick overview of store activities.
 
-- Manual inventory management.
-- Difficulty identifying products running out of stock.
-- Incorrect stock calculations after sales.
-- Lack of clear sales and profit information.
-- Difficulty deciding when and how much stock to reorder.
-- Limited access to affordable digital business tools.
+### 📦 2. Product Management
+- Add and manage products.
+- Maintain product and inventory details.
+- Search and organize products easily.
 
-## 3. Our Solution
+### 🧾 3. Smart Billing
+- Record customer purchases.
+- Manage billing through a simple interface.
+- Automatically update stock after every recorded sale.
 
-DukaanSaathi provides a lightweight business assistant with product management, sales tracking, stock monitoring, and intelligent business insights.
+### 📈 4. StockPulse – Intelligent Stock Monitoring
+- Monitor available inventory.
+- Identify products running low on stock.
+- Estimate stock availability based on recent sales.
 
-It focuses on three major concepts:
+### 🛡️ 5. ProfitGuard – Profit Protection
+- Helps prevent products from being sold below their purchase cost.
+- Supports better awareness of product-level profitability.
 
-- **StockPulse:** Helps predict upcoming stock requirements.
-- **ProfitGuard:** Helps prevent accidental loss-making sales.
-- **LocalFirst:** Stores business information locally in the browser for offline-friendly core operations.
+### 📑 6. Sales History & Reports
+- Review previous transactions.
+- Monitor sales information.
+- Understand business performance through reports.
 
-## 4. Key Features
+### 💡 7. Business Insights
+- View category performance.
+- Identify useful sales and inventory information.
+- Support better everyday business decisions.
 
-### 📊 Dashboard
-- Overview of business performance.
-- Total products and sales.
-- Low-stock and out-of-stock alerts.
-- Recent business activity.
+### 🤖 8. DukaanSaathi AI – Smart Chat Assistant
+- Provides an in-app assistant.
+- Offers quick actions for common store-related queries.
+- Helps users explore sales, stock levels, top sellers, billing, and product searches.
 
-### 📦 Product Management
-- Add, edit, and delete products.
-- Maintain purchase and selling prices.
-- Track available stock.
-- Search and manage products.
+### 🌐 9. Multilingual Support
+- English interface.
+- Telugu interface.
+- Makes the application more accessible to regional users.
 
-### 💰 Sales Management
-- Record product sales.
-- Calculate sales amounts.
-- Automatically deduct sold quantities from inventory.
-- Maintain sales records.
+### 💾 10. LocalFirst – Local Data Management
+- Uses browser Local Storage to maintain application data locally.
+- Allows the current browser-based application to retain data on the device.
 
-### 📈 StockPulse – Smart Stock Forecasting
-- Calculates average daily product demand.
-- Estimates how many days the current stock may last.
-- Suggests reorder quantities.
-- Highlights products that may run out soon.
+---
 
-### 🛡️ ProfitGuard – Profit Protection
-- Compares purchase cost and selling price.
-- Calculates gross profit per unit.
-- Warns against selling below purchase cost.
-- Preserves historical purchase costs for recorded sales.
+## 🖥️ Application Preview
 
-### 💡 Business Insights
-- Helps understand sales performance.
-- Provides useful inventory and business information.
+### 🇬🇧 English Dashboard
 
-### 💾 LocalFirst – Offline-Friendly Storage
-- Uses browser localStorage.
-- Saves products and sales locally.
-- Preserves data after refreshing the browser.
-- Supports core operations without requiring a cloud database.
+![DukaanSaathi English Dashboard](screenshots/Dashboard-English.png)
 
-## 5. Technologies Used
+### 🇮🇳 Telugu Dashboard
+
+![DukaanSaathi Telugu Dashboard](screenshots/Dashboard-Telugu.png)
+
+---
+
+## 🛠️ Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| HTML5 | Website structure |
-| CSS3 | Styling and responsive design |
-| JavaScript | Application functionality and calculations |
-| localStorage | Local data persistence |
-| Git | Version control |
-| GitHub | Source code hosting |
-| GitHub Pages | Website deployment |
+| HTML5 | Application structure |
+| CSS3 | Styling and user interface |
+| JavaScript | Application functionality |
+| Browser Local Storage | Local data management |
+| Git & GitHub | Version control and code hosting |
+| GitHub Pages | Application deployment |
+| Wispr Flow | Voice-driven development instructions |
+| Cursor AI | AI-assisted coding |
 
-## 6. StockPulse Calculation
+---
 
-**Average Daily Demand**
-
-Average Daily Demand = Units Sold in Last 7 Days / 7
-
-**Estimated Days Remaining**
-
-Estimated Days Remaining = Current Stock / Average Daily Demand
-
-**Suggested Reorder Quantity**
-
-Reorder Quantity = max(0, (7 × Average Daily Demand) + 2 − Current Stock)
-
-StockPulse uses recent recorded sales to estimate future stock requirements. Predictions are not shown as reliable when sales history is insufficient.
-
-## 7. ProfitGuard Calculation
-
-**Gross Profit Per Unit**
-
-Gross Profit = Selling Price − Purchase Cost
-
-ProfitGuard identifies products where the selling price is lower than the purchase cost and warns the shopkeeper.
-
-## 8. How to Run the Project
-
-1. Clone or download this repository.
-2. Open the project folder in Visual Studio Code.
-3. Open `index.html`.
-4. Run using the Live Server extension or open the HTML file in a browser.
-
-### Project Structure
+## 🏗️ Project Structure
 
 ```text
 DukaanSaathi/
@@ -132,51 +109,112 @@ DukaanSaathi/
 ├── index.html
 ├── style.css
 ├── script.js
-└── README.md
+├── chatbot.js
+├── translations.js
+├── README.md
+│
+└── screenshots/
+    ├── Dashboard-English.png
+    └── Dashboard-Telugu.png
 ```
-
-## 9. Future Enhancements
-
-- Multi-language support, including Telugu.
-- Advanced sales analytics and visual reports.
-- Supplier management and reorder assistance.
-- Data backup and export.
-- Secure cloud synchronization.
-- Advanced demand forecasting.
-
-## 10. Project Impact
-
-DukaanSaathi aims to make digital business management simpler and more accessible for small kirana shop owners.
-
-By bringing inventory tracking, sales recording, stock forecasting, and profit protection together, it helps shopkeepers make more informed daily business decisions.
-
-**DukaanSaathi – Making every small shop smarter.**
 
 ---
 
-*Developed as a hackathon project.*
-## Screenshots
+## ⚙️ How to Run the Project
 
-### Dashboard
-![Dashboard](screenshots/dashboard.png)
+1. Clone or download this GitHub repository.
+2. Open the project folder in Visual Studio Code.
+3. Open `index.html` in your browser.
+4. Alternatively, use the VS Code Live Server extension.
+5. Explore the different sections of DukaanSaathi.
 
-### Product Management
-![Products](screenshots/products.png)
+**Note:** The current version is a browser-based application and uses Local Storage for local data management.
 
-### New Billing
-![New Billing](screenshots/new-billing.png)
+---
 
-### Sales History
-![Sales History](screenshots/sales-history.png)
+## 🧪 Testing & Validation
 
-### Stock Levels
-![Stock Levels](screenshots/stock-levels.png)
+We tested the core application workflows during development:
 
-### Reports & Analytics
-![Reports](screenshots/reports.png)
+- ✅ Adding new products.
+- ✅ Recording customer sales.
+- ✅ Automatic stock deduction after a sale.
+- ✅ Dashboard display.
+- ✅ English and Telugu interface views.
+- ✅ Chat assistant interface.
 
-### Business Insights
-![Business Insights](screenshots/business-insights.png)
+---
 
-### Settings
-![Settings](screenshots/settings.png)
+## 🚀 How We Built It
+
+We developed DukaanSaathi using HTML, CSS, and JavaScript.
+
+Our development process involved:
+
+1. Identifying the daily challenges faced by local kirana store owners.
+2. Planning the application structure and features.
+3. Building the user interface and implementing application functionality.
+4. Integrating chatbot and multilingual interface features.
+5. Testing important workflows, including billing and inventory updates.
+6. Deploying the application using GitHub Pages.
+
+We used **Wispr Flow** for voice-driven development instructions and **Cursor AI** for AI-assisted coding.
+
+This helped our team explore a voice-driven and AI-assisted approach to application development.
+
+---
+
+## 🎯 Impact & Vision
+
+DukaanSaathi focuses on making digital business management simpler for small local stores.
+
+Our vision is to help kirana shop owners:
+
+- Reduce manual inventory management.
+- Maintain organized sales records.
+- Monitor stock availability.
+- Understand business performance.
+- Access useful digital tools through a simple interface.
+
+**We believe small businesses deserve smart technology too.**
+
+---
+
+## 🔮 Future Enhancements
+
+- Cloud-based data storage and synchronization.
+- Secure user authentication.
+- Advanced sales analytics and forecasting.
+- Improved multilingual chatbot capabilities.
+- Automated data backup and recovery.
+- Mobile-friendly enhancements.
+
+---
+
+## 🌐 Project Links
+
+| Resource | Link |
+|---|---|
+| 🚀 Live Application | [Open DukaanSaathi](https://nagaharshithavukatla-wq.github.io/Echo-Chambers/) |
+| 💻 GitHub Repository | [View Source Code](https://github.com/nagaharshithavukatla-wq/Echo-Chambers) |
+| 🎥 Demo Video | [Watch Project Demo](https://drive.google.com/file/d/173yjDHNxAY_6M95VRcL9v69gXSkKdU71/view?usp=drive_link) |
+
+---
+
+## 🏆 Built at Bolo & Build 2026
+
+**Project:** DukaanSaathi  
+**Category:** Smart Business Management / Web Application  
+**Development Approach:** Voice-driven and AI-assisted development
+
+Built with creativity, collaboration, and a vision to empower local businesses.
+
+---
+
+
+### ❤️ DukaanSaathi
+**Making Local Business Management Smarter, Simpler & Better.**
+
+*Empowering Kirana Stores Through Technology.*
+
+#BoloAndBuild2026 #DukaanSaathi #BuildInPublic #WebDevelopment #CursorAI #WisprFlow #LocalBusiness #Innovation
