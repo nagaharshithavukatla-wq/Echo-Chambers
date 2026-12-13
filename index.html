@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Discounts — Kirana Inventory Pro</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- ============ AURORA BACKGROUND ============ -->
+    <div class="aurora-bg">
+        <canvas id="particleCanvas"></canvas>
+        <div class="aurora-layer aurora-1"></div>
+        <div class="aurora-layer aurora-2"></div>
+        <div class="aurora-layer aurora-3"></div>
+        <div class="aurora-layer aurora-4"></div>
+        <div class="grid-overlay"></div>
+        <div class="noise-overlay"></div>
+    </div>
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-logo">
+                <span>D</span>
+                <div class="brand-pulse"></div>
+                <div class="brand-pulse delay"></div>
+            </div>
+            <div>
+                <h1>Discounts</h1>
+                <p>Kirana Inventory Pro</p>
+            </div>
+        </div>
+
+        <nav class="nav">
+            <a href="#" class="nav-link active" data-page="dashboard">
+                <span class="nav-icon">📊</span><span>Dashboard</span>
+                <span class="nav-badge pulse">Live</span>
+            </a>
+            <a href="#" class="nav-link" data-page="products">
+                <span class="nav-icon">📦</span><span>Products</span>
+                <span class="nav-count" id="navProductCount">0</span>
+            </a>
+            <a href="#" class="nav-link" data-page="billing">
+                <span class="nav-icon">🧾</span><span>New Billing</span>
+                <span class="nav-badge new">New</span>
+            </a>
+            <a href="#" class="nav-link" data-page="sales">
+                <span class="nav-icon">🛒</span><span>Sales History</span>
+            </a>
+            <a href="#" class="nav-link" data-page="stock">
+                <span class="nav-icon">📉</span><span>Stock Levels</span>
+            </a>
+            <a href="#" class="nav-link" data-page="reports">
+                <span class="nav-icon">📑</span><span>Reports</span>
+            </a>
+            <a href="#" class="nav-link" data-page="insights">
+                <span class="nav-icon">💡</span><span>Insights</span>
+            </a>
+            <a href="#" class="nav-link" data-page="settings">
+                <span class="nav-icon">⚙️</span><span>Settings</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="live-clock">
+                <div class="clock-icon">⏰</div>
+                <div>
+                    <strong id="liveTime">--:--:--</strong>
+                    <small id="liveDate">Loading...</small>
+                </div>
+            </div>
+            <small class="version">© 2026 Discounts · v2.0 Pro</small>
+        </div>
+    </aside>
+
+    <!-- ============ MAIN ============ -->
+    <main class="main">
+        <header class="topbar">
+            <button class="menu-btn" id="menuBtn">
+                <span></span><span></span><span></span>
+            </button>
+
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="globalSearch" placeholder="Search products, sales, categories..." />
+                <kbd>⌘K</kbd>
+            </div>
+
+            <div class="topbar-actions">
+                <button class="icon-btn" id="shortcutBtn" title="Keyboard shortcuts">⌨️</button>
+                <button class="icon-btn notif-btn" id="notifBtn" title="Notifications">
+                    🔔<span class="notif-dot" id="notifDot">0</span>
+                </button>
+                <div class="user-chip">
+                    <div class="avatar">KS</div>
+                    <div class="user-info">
+                        <strong>Kirana Shop</strong>
+                        <small>Mumbai, IN</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="breadcrumb-bar">
+            <span class="crumb">🏠 Home</span>
+            <span class="crumb-sep">/</span>
+            <span class="crumb active" id="breadcrumbPage">Dashboard</span>
+        </div>
+
+        <section class="content" id="content">
+
+            <!-- ============ DASHBOARD ============ -->
+            <div class="page active" id="page-dashboard">
+                <div class="page-header">
+                    <div>
+                        <h2 class="page-title">Welcome back 👋</h2>
+                        <p class="page-subtitle">Your store performance at a glance</p>
+                    </div>
+                    <div class="page-actions">
+                        <button class="btn" onclick="exportData()">📥 Export</button>
+                        <button class="btn primary" onclick="navigate('billing')">🧾 New Billing</button>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card gradient-1" data-tilt>
+                        <div class="stat-bg"></div>
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-info">
+                            <p class="stat-label">Total Revenue</p>
+                            <h3 class="counter" data-target="0" id="statSales">₹0</h3>
+                            <div class="stat-trend up"><span>↑ 12.5%</span> vs last week</div>
+                        </div>
+                        <div class="stat-spark">
+                            <div class="spark-bar" style="height:30%"></div>
+                            <div class="spark-bar" style="height:50%"></div>
+                            <div class="spark-bar" style="height:40%"></div>
+                            <div class="spark-bar" style="height:70%"></div>
+                            <div class="spark-bar" style="height:60%"></div>
+                            <div class="spark-bar" style="height:90%"></div>
+                            <div class="spark-bar" style="height:100%"></div>
+                        </div>
+                    </div>
+                    <div class="stat-card gradient-2" data-tilt>
+                        <div class="stat-bg"></div>
+                        <div class="stat-icon">📦</div>
+                        <div class="stat-info">
+                            <p class="stat-label">Total Products</p>
+                            <h3 class="counter" id="statProducts">0</h3>
+                            <div class="stat-trend up"><span>100+ items</span> in catalog</div>
+                        </div>
+                    </div>
+                    <div class="stat-card gradient-3" data-tilt>
+                        <div class="stat-bg"></div>
+                        <div class="stat-icon">📈</div>
+                        <div class="stat-info">
+                            <p class="stat-label">Gross Profit</p>
+                            <h3 class="counter" id="statProfit">₹0</h3>
+                            <div class="stat-trend up"><span>↑ 8.2%</span> margin</div>
+                        </div>
+                    </div>
+                    <div class="stat-card gradient-4" data-tilt>
+                        <div class="stat-bg"></div>
+                        <div class="stat-icon">⚠️</div>
+                        <div class="stat-info">
+                            <p class="stat-label">Low Stock</p>
+                            <h3 class="counter" id="statLowStock">0</h3>
+                            <div class="stat-trend down"><span>↓ needs restock</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category breakdown -->
+                <div class="panel glass">
+                    <div class="panel-header">
+                        <div>
+                            <h3>📊 Category Performance</h3>
+                            <p class="panel-sub">Revenue breakdown by category</p>
+                        </div>
+                    </div>
+                    <div class="category-bars" id="categoryBars"></div>
+                </div>
+
+                <div class="two-col">
+                    <div class="panel glass" data-tilt>
+                        <div class="panel-header">
+                            <div>
+                                <h3>🔥 Recent Sales</h3>
+                                <p class="panel-sub">Latest transactions</p>
+                            </div>
+                            <span class="chip">Live</span>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Qty</th>
+                                        <th>Total</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentSalesBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="panel glass" data-tilt>
+                        <div class="panel-header">
+                            <div>
+                                <h3>⚠️ Low Stock Alerts</h3>
+                                <p class="panel-sub">Reorder recommendations</p>
+                            </div>
+                            <span class="chip warn">Alert</span>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Stock</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="lowStockBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============ PRODUCTS ============ -->
+            <div class="page" id="page-products">
+                <div class="page-header">
+                    <div>
+                        <h2 class="page-title">Products Catalog</h2>
+                        <p class="page-subtitle">Manage your 100+ inventory items</p>
+                    </div>
+                    <div class="page-actions">
+                        <div class="filter-chips" id="categoryFilter">
+                            <button class="chip-btn active" data-cat="all">All</button>
+                        </div>
+                        <button class="btn primary" id="addProductBtn">+ Add Product</button>
+                    </div>
+                </div>
+
+                <div class="panel glass">
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Category</th>
+                                    <th>Cost</th>
+                                    <th>MRP</th>
+                                    <th>Stock</th>
+                                    <th>Value</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============ BILLING ============ -->
+            <div class="page" id="page-billing">
+                <div class="page-header">
+                    <div>
+                        <h2 class="page-title">🧾 New Billing</h2>
+                        <p class="page-subtitle">Create a new sale with cart & receipt</p>
+                    </div>
+                </div>
+
+                <div class="billing-layout">
+                    <div class="panel glass billing-products">
+                        <div class="panel-header">
+                            <h3>Select Products</h3>
+                            <input type="text" id="billingSearch" placeholder="🔍 Search product..."
+                                class="search-input" />
+                        </div>
+                        <div class="product-grid" id="billingProductGrid"></div>
+                    </div>
+
+                    <div class="panel glass billing-cart">
+                        <div class="panel-header">
+                            <h3>🛒 Cart</h3>
+                            <span class="chip" id="cartCount">0 items</span>
+                        </div>
+                        <div class="cart-items" id="cartItems">
+                            <p class="empty-state">Cart is empty. Add products to begin.</p>
+                        </div>
+                        <div class="cart-summary">
+                            <div class="summary-row"><span>Subtotal</span><strong id="cartSubtotal">₹0</strong></div>
+                            <div class="summary-row">
+                                <span>Discount</span>
+                                <div class="discount-input">
+                                    <input type="number" id="discountInput" min="0" value="0" />
+                                    <span>%</span>
+                                </div>
+                            </div>
+                            <div class="summary-row"><span>GST (5%)</span><strong id="cartGst">₹0</strong></div>
+                            <div class="summary-row total"><span>Total</span><strong id="cartTotal">₹0</strong></div>
+                            <div class="summary-row profit"><span>Est. Profit</span><strong id="cartProfit">₹0</strong>
+                            </div>
+                        </div>
+                        <div class="cart-actions">
+                            <button class="btn" onclick="clearCart()">🗑 Clear</button>
+                            <button class="btn primary" onclick="completeSale()">✓ Complete Sale</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============ SALES ============ -->
+            <div class="page" id="page-sales">
+                <div class="page-header">
+                    <div>
+                        <h2 class="page-title">Sales History</h2>
+                        <p class="page-subtitle">All recorded transactions</p>
+                    </div>
+                </div>
+                <div class="panel glass">
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Receipt #</th>
+                                    <th>Date</th>
+                                    <th>Items</th>
+                                    <th>Total</th>
+                                    <th>Profit</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="salesBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============ STOCK ============ -->
+            <div class="page" id="page-stock">
+                <div class="page-header">
+                    <div>
+                        <h2 class="page-title">Stock Levels</h2>
+                        <p class="page-subtitle">AI-powered 7-day inventory forecasting</p>
+                    </div>
+                </div>
+                <div class="panel glass">
+                    <div class="panel-header">
+                        <h3>7-Day Analysis</h3>
+                        <span class="hint">Based on actual sales from the last 7 days</span>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Stock</th>
+                                    <th>Avg Daily</th>
+                                    <th>Shelf Days</th>
+                                    <th>Reorder Qty</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="stockBody"></tbody>
+                        </table>
+                    </div>
+                    <p class="muted" id="stockNote"></p>
+                </div>
+            </div>
+
+            <!-- ============ REPORTS ============ -->
+            <div class="page" id="page-reports">
+                <div class="page-header">
+                    <div>
+                        <h2 class="page-title">Reports & Analytics</h2>
+                        <p class="page-subtitle">Comprehensive business performance</p>
+                    </div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card gradient-1" data-tilt>
+                        <div class="stat-bg"></div>
+                        <div class="stat-icon">📅</div>
+                        <div class="stat-info">
+                            <p class="stat-label">This Week</p>
+                            <h3 id="rptWeek">₹0</h3>
+                        </div>
+                    </div>
+                    <div class="stat-card gradient-2" data-tilt>
+                        <div class="stat-bg"></div>
+                        <div class="stat-icon">📆</div>
+                        <div class="stat-info">
+                            <p class="stat-label">This Month</p>
+                            <h3 id="rptMonth">₹0</h3>
+                        </div>
+                    </div>
+                    <div class="stat-card gradient-3" data-tilt>
+                        <div class="stat-bg"></div>
+                        <div class="stat-icon">🧾</div>
+                        <div class="stat-info">
+                            <p class="stat-label">Transactions</p>
+                            <h3 id="rptTxn">0</h3>
+                        </div>
+                    </div>
+                    <div class="stat-card gradient-4" data-tilt>
+                        <div class="stat-bg"></div>
+                        <div class="stat-icon">💎</div>
+                        <div class="stat-info">
+                            <p class="stat-label">Inventory Value</p>
+                            <h3 id="rptInvValue">₹0</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel glass">
+                    <h3>🏆 Top 10 Best Sellers</h3>
+                    <div class="top-sellers" id="topSellers"></div>
+                </div>
+            </div>
+
+            <!-- ============ INSIGHTS ============ -->
+            <div class="page" id="page-insights">
+                <div class="page-header">
+                    <div>
+                        <h2 class="page-title">Business Insights</h2>
+                        <p class="page-subtitle">Smart recommendations for your store</p>
+                    </div>
+                </div>
+                <div class="panel glass">
+                    <ul class="insight-list" id="insightList"></ul>
+                </div>
+            </div>
+
+            <!-- ============ SETTINGS ============ -->
+            <div class="page" id="page-settings">
+                <div class="page-header">
+                    <div>
+                        <h2 class="page-title">Settings</h2>
+                        <p class="page-subtitle">Manage your application data</p>
+                    </div>
+                </div>
+                <div class="panel glass">
+                    <h3>🗄️ Data Management</h3>
+                    <div class="settings-grid">
+                        <div class="setting-card">
+                            <div class="setting-icon">📥</div>
+                            <div>
+                                <strong>Export Data</strong>
+                                <p>Download all data as JSON backup</p>
+                            </div>
+                            <button class="btn" onclick="exportData()">Export</button>
+                        </div>
+                        <div class="setting-card">
+                            <div class="setting-icon">📤</div>
+                            <div>
+                                <strong>Import Data</strong>
+                                <p>Restore from JSON backup</p>
+                            </div>
+                            <button class="btn" onclick="document.getElementById('importFile').click()">Import</button>
+                            <input type="file" id="importFile" accept=".json" style="display:none" />
+                        </div>
+                        <div class="setting-card danger">
+                            <div class="setting-icon">🗑️</div>
+                            <div>
+                                <strong>Reset All Data</strong>
+                                <p>Clear everything and start fresh</p>
+                            </div>
+                            <button class="btn danger" onclick="resetAllData()">Reset</button>
+                        </div>
+                        <div class="setting-card">
+                            <div class="setting-icon">🎨</div>
+                            <div>
+                                <strong>Theme</strong>
+                                <p>Switch between aurora themes</p>
+                            </div>
+                            <select id="themeSelect" class="theme-select">
+                                <option value="aurora">Aurora (Default)</option>
+                                <option value="midnight">Midnight</option>
+                                <option value="sunset">Sunset</option>
+                                <option value="ocean">Ocean</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- ============ RECEIPT MODAL ============ -->
+    <div class="modal" id="receiptModal">
+        <div class="receipt-card" id="receiptContent">
+            <div class="receipt-header">
+                <div class="receipt-logo">D</div>
+                <div>
+                    <h2>DISCOUNTS KIRANA</h2>
+                    <p>Shop No. 12, MG Road, Mumbai - 400001</p>
+                    <p>GSTIN: 27ABCDE1234F1Z5 | Ph: +91 98765 43210</p>
+                </div>
+            </div>
+            <div class="receipt-divider"></div>
+            <div class="receipt-info">
+                <div><strong>Receipt #:</strong> <span id="receiptNo">-</span></div>
+                <div><strong>Date:</strong> <span id="receiptDate">-</span></div>
+                <div><strong>Cashier:</strong> Kirana Shop</div>
+            </div>
+            <div class="receipt-divider"></div>
+            <table class="receipt-table">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Qty</th>
+                        <th>Rate</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody id="receiptItems"></tbody>
+            </table>
+            <div class="receipt-divider"></div>
+            <div class="receipt-totals">
+                <div class="row"><span>Subtotal</span><span id="receiptSubtotal">₹0</span></div>
+                <div class="row"><span>Discount</span><span id="receiptDiscount">₹0</span></div>
+                <div class="row"><span>GST (5%)</span><span id="receiptGst">₹0</span></div>
+                <div class="row total"><span>GRAND TOTAL</span><span id="receiptTotal">₹0</span></div>
+            </div>
+            <div class="receipt-divider"></div>
+            <div class="receipt-footer">
+                <p>🙏 Thank you for your purchase!</p>
+                <p>Visit again • Have a great day</p>
+                <p class="small">Powered by Discounts Pro v2.0</p>
+            </div>
+        </div>
+        <div class="modal-actions receipt-actions">
+            <button class="btn" onclick="closeReceipt()">Close</button>
+            <button class="btn primary" onclick="printReceipt()">🖨️ Print Receipt</button>
+        </div>
+    </div>
+
+    <!-- ============ PRODUCT MODAL ============ -->
+    <div class="modal" id="productModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add Product</h3>
+                <button class="close-btn" id="closeModal">×</button>
+            </div>
+            <form id="productForm" class="form">
+                <input type="hidden" id="productId" />
+                <label>Name <input type="text" id="pName" required /></label>
+                <label>Category
+                    <select id="pCategory" required>
+                        <option value="Grocery">Grocery</option>
+                        <option value="Snacks">Snacks</option>
+                        <option value="Beverages">Beverages</option>
+                        <option value="Dairy">Dairy</option>
+                        <option value="Personal Care">Personal Care</option>
+                        <option value="Household">Household</option>
+                        <option value="Stationery">Stationery</option>
+                        <option value="Puja">Puja Items</option>
+                        <option value="Baby Care">Baby Care</option>
+                        <option value="Frozen">Frozen Foods</option>
+                    </select>
+                </label>
+                <div class="form-row">
+                    <label>Cost Price (₹) <input type="number" id="pCost" min="0" step="0.01" required /></label>
+                    <label>MRP (₹) <input type="number" id="pMrp" min="0" step="0.01" required /></label>
+                </div>
+                <label>Stock <input type="number" id="pStock" min="0" value="0" required /></label>
+                <div class="modal-actions">
+                    <button type="button" class="btn" id="cancelModal">Cancel</button>
+                    <button type="submit" class="btn primary">✓ Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============ SHORTCUTS MODAL ============ -->
+    <div class="modal" id="shortcutModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>⌨️ Keyboard Shortcuts</h3>
+                <button class="close-btn"
+                    onclick="document.getElementById('shortcutModal').classList.remove('open')">×</button>
+            </div>
+            <div class="shortcut-list">
+                <div class="shortcut"><kbd>⌘K</kbd><span>Search</span></div>
+                <div class="shortcut"><kbd>1</kbd><span>Dashboard</span></div>
+                <div class="shortcut"><kbd>2</kbd><span>Products</span></div>
+                <div class="shortcut"><kbd>3</kbd><span>New Billing</span></div>
+                <div class="shortcut"><kbd>4</kbd><span>Sales</span></div>
+                <div class="shortcut"><kbd>5</kbd><span>Stock Levels</span></div>
+                <div class="shortcut"><kbd>?</kbd><span>Show shortcuts</span></div>
+                <div class="shortcut"><kbd>Esc</kbd><span>Close modal</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAB, Toasts, Confetti -->
+    <div class="fab-container">
+        <button class="fab" id="fabBtn"><span class="fab-icon">+</span></button>
+        <div class="fab-menu" id="fabMenu">
+            <button class="fab-item" onclick="navigate('billing')"><span>🧾</span> New Billing</button>
+            <button class="fab-item" onclick="openProductModal()"><span>📦</span> Add Product</button>
+            <button class="fab-item" onclick="navigate('stock')"><span>📉</span> Check Stock</button>
+        </div>
+    </div>
+    <div class="toast-container" id="toastContainer"></div>
+    <canvas id="confettiCanvas"></canvas>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
