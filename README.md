@@ -155,3 +155,28 @@ By bringing inventory tracking, sales recording, stock forecasting, and profit p
 ---
 
 *Developed as a hackathon project.*
+## Screenshots
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Product Management
+![Products](screenshots/products.png)
+
+### New Billing
+![New Billing](screenshots/new-billing.png)
+
+### Sales History
+![Sales History](screenshots/sales-history.png)
+
+### Stock Levels
+![Stock Levels](screenshots/stock-levels.png)
+
+### Reports & Analytics
+![Reports](screenshots/reports.png)
+
+### Business Insights
+![Business Insights](screenshots/business-insights.png)
+
+### Settings
+![Settings](screenshots/settings.png)
