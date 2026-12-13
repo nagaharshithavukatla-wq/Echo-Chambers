@@ -195,9 +195,9 @@ Our vision is to help kirana shop owners:
 
 | Resource | Link |
 |---|---|
-| 🚀 Live Application | [Open DukaanSaathi](https://nagaharshithavukatla-wq.github.io/Echo-Chambers/) |
+| 🎥 Live Demo / Project Demonstration | [Watch DukaanSaathi Demo](https://drive.google.com/file/d/173yjDHNxAY_6M95VRcL9v69gXSkKdU71/view?usp=sharing) |
+| 🚀 Deployed Web Application | [Open DukaanSaathi](https://nagaharshithavukatla-wq.github.io/Echo-Chambers/) |
 | 💻 GitHub Repository | [View Source Code](https://github.com/nagaharshithavukatla-wq/Echo-Chambers) |
-| 🎥 Demo Video | [Watch Project Demo](https://drive.google.com/file/d/173yjDHNxAY_6M95VRcL9v69gXSkKdU71/view?usp=drive_link) |
 
 ---
 
@@ -211,10 +211,13 @@ Built with creativity, collaboration, and a vision to empower local businesses.
 
 ---
 
+<p align="center">
 
 ### ❤️ DukaanSaathi
 **Making Local Business Management Smarter, Simpler & Better.**
 
 *Empowering Kirana Stores Through Technology.*
+
+</p>
 
 #BoloAndBuild2026 #DukaanSaathi #BuildInPublic #WebDevelopment #CursorAI #WisprFlow #LocalBusiness #Innovation
