@@ -2465,11 +2465,14 @@ tbody tr:last-child td {
     font-weight: 600;
 }
 
-/* ============ CHATBOT WIDGET ============ */
+/* ============ CHATBOT WIDGET (FIXED & CLEANED) ============ */
 .chatbot-widget {
     position: fixed;
-    bottom: 30px;
-    left: 30px;
+    bottom: 110px;
+    /* Moved UP above the FAB */
+    right: 30px;
+    /* Moved to RIGHT side (was left: 30px, hidden behind sidebar) */
+    left: auto;
     z-index: 90;
 }
 
@@ -2551,11 +2554,14 @@ tbody tr:last-child td {
 .chatbot-window {
     position: absolute;
     bottom: 80px;
-    left: 0;
+    right: 0;
+    /* Anchor to right edge */
+    left: auto;
+    /* Remove left anchor */
     width: 400px;
     max-width: calc(100vw - 60px);
     height: 600px;
-    max-height: calc(100vh - 120px);
+    max-height: calc(100vh - 160px);
     background: var(--card-solid);
     backdrop-filter: blur(20px);
     border: 1px solid var(--glass-border);
@@ -2566,6 +2572,8 @@ tbody tr:last-child td {
     opacity: 0;
     pointer-events: none;
     transform: translateY(20px) scale(0.95);
+    transform-origin: bottom right;
+    /* Open animation from bottom-right */
     transition: all 0.4s var(--ease-bounce);
     overflow: hidden;
 }
@@ -2895,17 +2903,20 @@ tbody tr:last-child td {
     box-shadow: 0 6px 20px rgba(139, 92, 246, 0.6);
 }
 
-/* ============ RESPONSIVE CHATBOT ============ */
+/* ============ RESPONSIVE CHATBOT (FIXED) ============ */
 @media (max-width: 768px) {
     .chatbot-widget {
-        bottom: 20px;
-        left: 20px;
+        bottom: 100px;
+        /* above FAB on mobile */
+        right: 20px;
+        left: auto;
     }
 
     .chatbot-window {
         width: calc(100vw - 40px);
-        height: calc(100vh - 140px);
-        bottom: 80px;
+        height: calc(100vh - 160px);
+        bottom: 75px;
+        right: 0;
     }
 
     .chatbot-fab {
